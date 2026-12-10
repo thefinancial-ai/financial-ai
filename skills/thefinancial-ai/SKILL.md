@@ -1,22 +1,22 @@
 ---
 name: thefinancial-ai
-description: Use for questions about stocks, ETFs, indices, crypto, company financials (revenue, earnings, EBITDA, margins, segments), prices, returns, technical indicators, forecasts and analyst estimates, options, macro data, stock screens, trading-strategy backtests, or the user's own thefinancial.ai portfolios and watchlist. Explains which thefinancial.ai tool fits the request, how to wait for long analyses, and how to present the results and charts.
+description: Use for questions about stocks, ETFs, indices, crypto, company financials (revenue, earnings, EBITDA, margins, segments), prices, returns, technical indicators, forecasts and analyst estimates, options, macro data, stock screens, trading-strategy backtests, or the user's own Financial AI portfolios and watchlist. Explains which Financial AI tool fits the request, how to wait for long analyses, and how to present the results and charts.
 ---
 
-# thefinancial.ai
+# Financial AI
 
-This skill belongs to thefinancial.ai's connector, a financial AI with licensed market data and its own
+This skill belongs to the Financial AI connector, a financial AI with licensed market data and its own
 analytics (prices and technicals, fundamentals, forecasts, screening, backtests, options and portfolio
 analysis). It works through the tools of the `thefinancial-ai` MCP server (`ask_financial_ai`,
 `search_functions`, `call_function`, `list_skills`, …).
 
 It is best for financial questions that need current figures: prices, financials and estimates change
 daily, so the numbers in your answer should come from these tools. Answers from `ask_financial_ai` and
-the focused tools are written by thefinancial.ai's own AI agent, which Global Financial AI, LLC runs on
-its servers.
+the focused tools are written by Financial AI's own AI system, which Global Financial AI, LLC runs on
+its servers with large language models from third-party providers.
 
 If none of these tools are available, the connector isn't connected yet: tell the user to connect
-**thefinancial-ai** in the plugin's Connectors tab and sign in with their thefinancial.ai account.
+**thefinancial-ai** in the plugin's Connectors tab and sign in with their Financial AI account.
 
 ## Pick the tool
 
@@ -26,7 +26,7 @@ If none of these tools are available, the connector isn't connected yet: tell th
 | Specific raw data to work with (a price series, a fundamentals table) | `search_functions` → `describe_functions` → `call_function` → `get_result` |
 | Several data pulls plus real computation (returns, correlations, a custom rule) | `run_python`, with `sdk.<Function>(...)` inside |
 | Something in their own account (portfolios, watchlist, saved strategies) | `call_function` to read, `call_write_function` to change |
-| A file of an answer (PDF, Word, Excel, CSV) | `call_function` with `export_answer` (`answer_id`, `format`) — `get_skill("answer-downloads")` |
+| A file of an answer (PDF, Word, Excel, CSV) | `call_function` with `export_answer` (`answer_id`, `format`) |
 | Their statement or position list as a portfolio | `call_write_function` with `import_portfolio_statement` — `get_skill("documents-and-statements")` |
 | The Forecast page's tables or a company's full forecast report (PDF) | `forecast_*` actions, `get_forecast_report` — `get_skill("forecast-reports")` |
 | A chart | draw it from the answer's ```` ```chart ```` blocks — `get_skill("charting")` |
@@ -35,7 +35,7 @@ If none of these tools are available, the connector isn't connected yet: tell th
 ## ask_financial_ai and the focused tools
 
 - Ask in plain language, the way the user asked, with the context it needs. A formal spec and date
-  ranges or assumptions the user did not give are not needed: the agent picks sensible defaults and
+  ranges or assumptions the user did not give are not needed: Financial AI picks sensible defaults and
   says which ones it used.
 - Most answers take 30 s–3 min; backtests and multi-strategy comparisons can take 10+ minutes. While
   the result says `status: "in_progress"`, wait `retry_after_seconds` and call the same tool again with
@@ -56,15 +56,14 @@ If none of these tools are available, the connector isn't connected yet: tell th
 
 Call `list_skills` for the current list, then `get_skill(name)` for the one that fits. Load one before a
 multi-step task: company research, international companies, backtests, screens, options, futures,
-crypto, news, macro, portfolio reviews and optimization, statements, downloads, forecast reports,
+crypto, news, macro, portfolio reviews and optimization, statements, answer files, forecast reports,
 custom Python analysis. Each skill says which tools to call, in what order, and what the defaults and pitfalls are.
 
 ## Rules
 
-- Say where numbers come from ("thefinancial.ai") and give their as-of date.
+- Say where numbers come from ("Financial AI") and give their as-of date.
 - If a tool returns no data, say so instead of filling the gap from memory.
 - Account tools act on the signed-in user's own data only. Ask before anything that deletes or
-  overwrites. No orders can be placed through thefinancial.ai.
-- Results from `call_function` / `run_python` stay on the server: page them with `get_result`, or give
-  the user the CSV/JSON download link.
-- thefinancial.ai provides information and analysis, not personal investment advice.
+  overwrites. No orders can be placed through Financial AI.
+- Results from `call_function` / `run_python` stay on the server: page them with `get_result`.
+- Financial AI provides information and analysis, not personal investment advice.

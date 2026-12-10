@@ -30,8 +30,8 @@ orders or move money.
 
 ## Who writes the answers
 
-Your request is sent to thefinancial.ai, where **thefinancial.ai's own AI agent writes the answer**.
-Global Financial AI, LLC (thefinancial.ai) runs that agent on its own servers. The agent uses
+Your request is sent to Financial AI, where **Financial AI's own AI system writes the answer**.
+Global Financial AI, LLC runs that system on its own servers. It uses
 large language models from third-party providers together with thefinancial.ai's market data and
 calculations: every figure comes from thefinancial.ai's data and computations. Claude then presents
 the answer to you.
@@ -40,8 +40,8 @@ the answer to you.
 
 | Component | What it does |
 | --- | --- |
-| `thefinancial-ai` MCP connector (`.mcp.json`) | Connects to thefinancial.ai's remote MCP server at `https://thefinancial.ai/api/finai-mcp`. All tools run on thefinancial.ai's servers. |
-| `thefinancial-ai` skill (`skills/thefinancial-ai/SKILL.md`) | Tells Claude which tool fits which request, how to wait for long analyses, and how to present the results and charts. |
+| `thefinancial-ai` MCP connector | Connects to thefinancial.ai's remote MCP server at `https://thefinancial.ai/api/finai-mcp`. All tools run on thefinancial.ai's servers. |
+| `thefinancial-ai` skill | Tells Claude which tool fits which request, how to wait for long analyses, and how to present the results and charts. |
 
 The plugin contains no local code: nothing is installed or run on your computer.
 
@@ -59,7 +59,7 @@ The plugin contains no local code: nothing is installed or run on your computer.
    click **Allow** if you are already signed in to the website in that browser).
 
 The connection uses OAuth 2.1: Claude never sees your password, and the access it gets is limited to
-your own thefinancial.ai account. You can disconnect at any time from Claude's connector settings.
+your own thefinancial.ai account. You can disconnect at any time from Claude's list of connectors.
 
 ## Try it
 
@@ -94,7 +94,7 @@ It acts only on the signed-in user's own thefinancial.ai account:
 - **Save, change or delete** saved strategies and screeners (including saving one from an answer), and
   rerun a saved strategy.
 - **Create** a chat folder.
-- **Mark notifications as read** and **change your notification settings** (which alerts you receive).
+- **Mark notifications as read** and **change your notification preferences** (which alerts you receive).
 - **Set** your risk-management policy, and start a portfolio analysis or a model-portfolio build.
 
 None of the tools send messages or emails on your behalf, publish anything, make payments, place
@@ -108,12 +108,12 @@ progress handle while they run, and Claude collects the result when it is ready.
 - **What is sent:** the questions you ask through these tools and the arguments of each tool call. The
   plugin does not read your conversation history, your files or Claude's memory.
 - **Where it goes:** only to thefinancial.ai (`https://thefinancial.ai`). thefinancial.ai processes your
-  request with its own AI agent and data services, as described in its
+  request with its own AI system and data services, as described in its
   [privacy policy](https://thefinancial.ai/privacy-policy).
 - **What is stored:** tool results are kept on thefinancial.ai's servers for 24 hours so they can be paged
   and downloaded. Changes you make with `call_write_function` are saved to your thefinancial.ai account.
 - **Downloads:** some results include a download link (CSV, JSON, or a PDF, Word or Excel file of an answer).
-  The link is signed and expires after 24 hours (1 hour for a forecast report), and it is the only credential
+  The link is signed and expires after 24 hours (1 hour for a forecast report), and it is all that is
   needed to open it, so share it only with people who may see that data.
 
 ## Limits
