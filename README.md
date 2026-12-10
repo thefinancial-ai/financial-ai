@@ -1,6 +1,6 @@
 # Financial AI®
 
-![thefinancial.ai](./assets/logo.png)
+![thefinancial.ai](./.claude-plugin/icon.png)
 
 **Financial AI® — Research, Forecasts & Strategy Backtesting**
 
