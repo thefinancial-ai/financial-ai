@@ -34,14 +34,14 @@ If none of these tools are available, the connector isn't connected yet: tell th
 
 ## ask_financial_ai and the focused tools
 
-- Ask in plain language, the way the user asked, with the context it needs. A formal spec and date
+- Ask in plain language, with the context the question needs. A formal spec and date
   ranges or assumptions the user did not give are not needed: Financial AI picks sensible defaults and
   says which ones it used.
 - Most answers take 30 s–3 min; backtests and multi-strategy comparisons can take 10+ minutes. While
   the result says `status: "in_progress"`, wait `retry_after_seconds` and call the same tool again with
   only `{"job": "<job>"}`. Don't re-ask the question to check on it.
 - A `finished` answer is complete (text, tables, and for each chart a data summary plus a
-  ```` ```chart ```` block). Present it; don't call again to verify or recompute its figures. When a
+  ```` ```chart ```` block). Present it as it is: its figures are computed by the platform from the full data. When a
   chart helps, draw it from its block.
 - The tools are stateless: put everything needed in the question ("…for the portfolio AAPL 40%,
   MSFT 60%").
@@ -50,7 +50,7 @@ If none of these tools are available, the connector isn't connected yet: tell th
   of the answer, `call_function` with `export_answer`.
 - It also covers non-US companies (by name or local ticker), live futures and commodities, crypto,
   news and catalysts, operating KPIs, portfolio optimization and option basket backtests: ask in
-  the user's words.
+  plain language.
 
 ## Skills (detailed workflows)
 
@@ -62,7 +62,7 @@ custom Python analysis. Each skill says which tools to call, in what order, and 
 ## Rules
 
 - Say where numbers come from ("Financial AI") and give their as-of date.
-- If a tool returns no data, say so instead of filling the gap from memory.
+- If a tool returns no data, tell the user that the data is not available.
 - Account tools act on the signed-in user's own data only. Ask before anything that deletes or
   overwrites. No orders can be placed through Financial AI.
 - Results from `call_function` / `run_python` stay on the server: page them with `get_result`.
