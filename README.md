@@ -28,13 +28,14 @@ orders or move money.
 | Component | What it does |
 | --- | --- |
 | `thefinancial-ai` MCP connector (`.mcp.json`) | Connects to thefinancial.ai's remote MCP server at `https://thefinancial.ai/api/finai-mcp`. All tools run on thefinancial.ai's servers. |
-| `thefinancial-ai` skill (`skills/financial-ai/SKILL.md`) | Tells Claude which tool fits which request, how to wait for long analyses, and how to present the results and charts. |
+| `thefinancial-ai` skill (`skills/thefinancial-ai/SKILL.md`) | Tells Claude which tool fits which request, how to wait for long analyses, and how to present the results and charts. |
 
 The plugin contains no local code: nothing is installed or run on your computer.
 
 ## Requirements
 
-- A thefinancial.ai account. Create one at [thefinancial.ai](https://thefinancial.ai).
+- A thefinancial.ai account. Create one at [thefinancial.ai](https://thefinancial.ai); new accounts start with a free
+  trial, and questions asked through Claude count toward it.
 - Claude (web, desktop or mobile), Cowork or Claude Code.
 
 ## Connect
@@ -64,11 +65,11 @@ your own thefinancial.ai account. You can disconnect at any time from Claude's c
 | `ask_financial_ai` | No | Answers any financial question with a finished analysis: text, tables and the data behind each chart. |
 | `get_company_financials`, `get_stock_price_data`, `screen_stocks`, `backtest_strategy`, `get_market_forecast` | No | The same analysis, focused on one kind of question. |
 | `search_functions`, `describe_functions` | No | Find thefinancial.ai data functions (prices, fundamentals, estimates, indicators, macro series, options, ETF holdings) and read their documentation. |
-| `call_function` | No | Fetches data from one function and returns a compact summary plus a handle to the full result. |
+| `call_function` | No | Fetches data from one function and returns a compact summary plus a handle to the full result. Also reads your own account (portfolios, watchlist, saved strategies and screeners), downloads an answer as PDF, Word, Excel or CSV (`export_answer`), and reads the Forecast page's tables and a company's full forecast report where your account has access to them. |
 | `get_result` | No | Pages through a stored result. Results are kept for 24 hours. |
 | `run_python` | No | Runs a Python analysis (pandas, numpy) in thefinancial.ai's isolated sandbox, next to the data, and returns only the answer. |
-| `list_skills`, `get_skill` | No | Load step-by-step workflows for research, screening, backtesting, options, macro and portfolio reviews. |
-| `call_write_function` | **Yes** | Changes your thefinancial.ai account: manual portfolios, watchlist, saved strategies and screeners, notification settings. Claude asks for your confirmation before each call. |
+| `list_skills`, `get_skill` | No | Load step-by-step workflows: company research (US and international), screening, backtesting (including option baskets and intraday rules), options, futures and commodities, crypto, news and catalysts, operating metrics, macro data, forecasts, portfolio reviews and optimization, statements, downloads and charts. |
+| `call_write_function` | **Yes** | Changes your thefinancial.ai account: manual portfolios (including one imported from a broker statement you paste or attach), watchlist, saved strategies and screeners (including saving one from an answer), notification settings. Claude asks for your confirmation before each call. |
 
 Long analyses (backtests, multi-strategy comparisons) can take several minutes. The tools return a
 progress handle while they run, and Claude collects the result when it is ready.
@@ -82,12 +83,14 @@ progress handle while they run, and Claude collects the result when it is ready.
   [privacy policy](https://thefinancial.ai/privacy-policy).
 - **What is stored:** tool results are kept on thefinancial.ai's servers for 24 hours so they can be paged
   and downloaded. Changes you make with `call_write_function` are saved to your thefinancial.ai account.
-- **Downloads:** some results include a CSV or JSON download link. The link is signed, expires, and is
-  the only credential needed to open it, so share it only with people who may see that data.
+- **Downloads:** some results include a download link (CSV, JSON, or a PDF, Word or Excel file of an answer).
+  The link is signed and expires after 24 hours (1 hour for a forecast report), and it is the only credential
+  needed to open it, so share it only with people who may see that data.
 
 ## Limits
 
-- Each connection can make about 120 tool calls a minute and start about 30 full analyses an hour.
+- Each connection can make about 120 tool calls a minute, start about 30 full analyses an hour and about 60
+  data or Python runs an hour.
 - Market data is current to the latest close; intraday data is available for backtests of intraday rules.
 - No trading: orders cannot be placed and money cannot be moved through this plugin.
 
