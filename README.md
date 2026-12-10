@@ -20,8 +20,21 @@ Bring Financial AI’s investment intelligence directly into Claude. Explore com
 
 This plugin connects Claude to [thefinancial.ai](https://thefinancial.ai)'s MCP server.
 
-thefinancial.ai provides information and analysis, not personal investment advice. This plugin cannot place
+## Not financial advice
+
+Everything this plugin returns is general information and analysis. It is not personal investment,
+financial, tax or legal advice, and it is not a recommendation to buy, sell or hold any security. Check
+anything you plan to act on, and consult a licensed professional for advice about your own situation.
+Backtests and forecasts are hypothetical and do not guarantee future results. This plugin cannot place
 orders or move money.
+
+## Who writes the answers
+
+Your request is sent to thefinancial.ai, where **thefinancial.ai's own AI agent writes the answer**.
+Global Financial AI, LLC (thefinancial.ai) runs that agent on its own servers. The agent uses
+large language models from third-party providers together with thefinancial.ai's market data and
+calculations: every figure comes from thefinancial.ai's data and computations. Claude then presents
+the answer to you.
 
 ## What's in the plugin
 
@@ -69,7 +82,23 @@ your own thefinancial.ai account. You can disconnect at any time from Claude's c
 | `get_result` | No | Pages through a stored result. Results are kept for 24 hours. |
 | `run_python` | No | Runs a Python analysis (pandas, numpy) in thefinancial.ai's isolated sandbox, next to the data, and returns only the answer. |
 | `list_skills`, `get_skill` | No | Load step-by-step workflows: company research (US and international), screening, backtesting (including option baskets and intraday rules), options, futures and commodities, crypto, news and catalysts, operating metrics, macro data, forecasts, portfolio reviews and optimization, statements, downloads and charts. |
-| `call_write_function` | **Yes** | Changes your thefinancial.ai account: manual portfolios (including one imported from a broker statement you paste or attach), watchlist, saved strategies and screeners (including saving one from an answer), notification settings. Claude asks for your confirmation before each call. |
+| `call_write_function` | **Yes** | Creates, changes and **deletes** items in your own thefinancial.ai account (full list below). Claude asks for your confirmation before each call. |
+
+### What `call_write_function` can change or delete
+
+It acts only on the signed-in user's own thefinancial.ai account:
+
+- **Create, change or delete** manual portfolios (including one imported from a broker statement you
+  paste or attach).
+- **Add to or remove from** your watchlist.
+- **Save, change or delete** saved strategies and screeners (including saving one from an answer), and
+  rerun a saved strategy.
+- **Create** a chat folder.
+- **Mark notifications as read** and **change your notification settings** (which alerts you receive).
+- **Set** your risk-management policy, and start a portfolio analysis or a model-portfolio build.
+
+None of the tools send messages or emails on your behalf, publish anything, make payments, place
+trades, move money, connect or disconnect brokers, or change who can access your account.
 
 Long analyses (backtests, multi-strategy comparisons) can take several minutes. The tools return a
 progress handle while they run, and Claude collects the result when it is ready.

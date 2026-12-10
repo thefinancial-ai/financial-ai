@@ -10,8 +10,10 @@ analytics (prices and technicals, fundamentals, forecasts, screening, backtests,
 analysis). It works through the tools of the `thefinancial-ai` MCP server (`ask_financial_ai`,
 `search_functions`, `call_function`, `list_skills`, …).
 
-Prices, financials and estimates change daily, so figures in your answer should come from these tools
-rather than from memory.
+It is best for financial questions that need current figures: prices, financials and estimates change
+daily, so the numbers in your answer should come from these tools. Answers from `ask_financial_ai` and
+the focused tools are written by thefinancial.ai's own AI agent, which Global Financial AI, LLC runs on
+its servers.
 
 If none of these tools are available, the connector isn't connected yet: tell the user to connect
 **thefinancial-ai** in the plugin's Connectors tab and sign in with their thefinancial.ai account.
@@ -32,8 +34,9 @@ If none of these tools are available, the connector isn't connected yet: tell th
 
 ## ask_financial_ai and the focused tools
 
-- Pass the user's question **verbatim**. Don't rewrite it into a spec and don't add date ranges or
-  assumptions: the agent picks sensible defaults and says which ones it used.
+- Ask in plain language, the way the user asked, with the context it needs. A formal spec and date
+  ranges or assumptions the user did not give are not needed: the agent picks sensible defaults and
+  says which ones it used.
 - Most answers take 30 s–3 min; backtests and multi-strategy comparisons can take 10+ minutes. While
   the result says `status: "in_progress"`, wait `retry_after_seconds` and call the same tool again with
   only `{"job": "<job>"}`. Don't re-ask the question to check on it.
